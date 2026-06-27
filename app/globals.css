@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --animate-subtle-flow: fluid-ambient 20s ease infinite;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes fluid-ambient {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Container to center everything nicely */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: #0f172a; /* Deep elegant dark background */
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  width: 200px;
+  height: 200px;
+}
+
+/* The Loader Wrapper */
+.satisfying-loader {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Shared ring styles */
+.satisfying-loader .ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 4px solid transparent;
+  border-radius: 50%;
+  /* Use cubic-bezier for that premium, organic acceleration */
+  animation: smooth-spin 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Ring 1: The outer fast accent */
+.satisfying-loader .ring:nth-child(1) {
+  border-top-color: #6366f1; /* Indigo */
+  animation-duration: 1.5s;
+}
+
+/* Ring 2: The middle counter-rotating accent */
+.satisfying-loader .ring:nth-child(2) {
+  border-bottom-color: #38bdf8; /* Sky blue */
+  width: 85%;
+  height: 85%;
+  animation-duration: 2s;
+  animation-direction: reverse;
+}
+
+/* Ring 3: The slow outer glow */
+.satisfying-loader .ring:nth-child(3) {
+  border-left-color: #ec4899; /* Pink */
+  width: 115%;
+  height: 115%;
+  animation-duration: 2.5s;
+  opacity: 0.5;
+}
+
+/* The Glowing Center Core */
+.satisfying-loader .core {
+  width: 20px;
+  height: 20px;
+  background-color: #6366f1;
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px #6366f1,
+    0 0 40px #38bdf8;
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+/* Text styling */
+.loading-text {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  animation: text-fade 1.5s ease-in-out infinite alternate;
+}
+
+/* --- Animations --- */
+
+/* The magic behind the smoothness: a full 360 spin */
+@keyframes smooth-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Soft breathing pulse for the core */
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Gentle text breathing effect */
+@keyframes text-fade {
+  0% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0.9;
+  }
 }
